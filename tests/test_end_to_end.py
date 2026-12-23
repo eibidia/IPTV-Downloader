@@ -10,7 +10,7 @@ import time
 import unittest
 
 from iptv_downloader import media, platforms
-from iptv_downloader.demo import Catalogue, Provider
+from iptv_downloader.demo import Catalogue, Clip, Provider
 
 from .helpers import TOOLS, Browser, Case, ServedCase, clip, needs_ffmpeg, noise, tracks
 
@@ -236,11 +236,11 @@ class Program(Case):
             process.wait()
             process.stdout.close()
 
-    def start(self, *more, **env):
+    def start(self, *more, creationflags=0, **env):
         """(process, everything it prints, a browser that has opened its address)."""
         process = subprocess.Popen([sys.executable, "-m", "iptv_downloader", "--no-browser"] + list(more), cwd=ROOT,
                                    env=dict(os.environ, PYTHONIOENCODING="utf-8", **env), stdout=subprocess.PIPE,
-                                   stderr=subprocess.STDOUT)
+                                   stderr=subprocess.STDOUT, creationflags=creationflags)
         self.running.append(process)
         lines = []
         threading.Thread(target=lambda: lines.extend(iter(process.stdout.readline, b"")), daemon=True).start()
@@ -328,6 +328,26 @@ class Program(Case):
         self.assertEqual(len(os.listdir(self.path("temporary"))), 1)
         self.quit(process, page)
         self.assertEqual(os.listdir(self.path("temporary")), [])
+
+    @unittest.skipUnless(platforms.WINDOWS, "only Windows ends a program for closing its window")
+    def test_closing_the_window_of_the_demo(self):
+        os.makedirs(self.path("temporary"))
+        where = dict.fromkeys(("TEMP", "TMP"), self.path("temporary"))
+        process, _, page = self.start("--demo", creationflags=subprocess.CREATE_NEW_CONSOLE, **where)
+        self.assertTrue(page.get("/api/session")["demo"])
+        subprocess.run(["taskkill", "/PID", str(process.pid)], check=True, timeout=30)
+        process.wait(10)
+        self.assertEqual(os.listdir(self.path("temporary")), [])
+
+    @needs_ffmpeg
+    def test_the_clip_of_the_demo_stops_with_it(self):
+        video = Clip(TOOLS, self.path("clip.mkv"))
+        threading.Thread(target=video, daemon=True).start()
+        process = self.wait(lambda: video.process)
+        video.close()
+        self.assertIsNotNone(process.poll())
+        self.assertIsNone(video())
+        self.assertFalse(os.path.exists(video.path))
 
     def test_a_port_that_is_taken(self):
         port = self.provider.httpd.server_address[1]

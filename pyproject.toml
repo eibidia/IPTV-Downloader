@@ -34,11 +34,17 @@ Changelog = "https://github.com/eibidia/IPTV-Downloader/blob/main/CHANGELOG.md"
 iptv-downloader = "iptv_downloader.cli:main"
 
 [tool.setuptools]
-packages = ["iptv_downloader", "iptv_downloader.demo"]
+packages = [
+  "iptv_downloader",
+  "iptv_downloader.demo",
+  "iptv_downloader.demo.posters",
+  "iptv_downloader.web",
+  "iptv_downloader.web.js",
+  "iptv_downloader.web.locales",
+]
 
 [tool.setuptools.dynamic]
 version = { attr = "iptv_downloader.__version__" }
 
 [tool.setuptools.package-data]
-iptv_downloader = ["devices.json", "web/*", "web/js/*", "web/locales/*"]
-"iptv_downloader.demo" = ["titles.json", "posters/*"]
+"*" = ["*.json", "*.svg", "*.css", "*.html", "*.js"]

@@ -11,7 +11,6 @@ import json
 import os
 import re
 import secrets
-import subprocess
 import threading
 import time
 import urllib.parse
@@ -85,7 +84,7 @@ class Provider:
     def __init__(self, catalogue=None, port=0, username=USER, password=PASSWORD, bytes_per_s=None, clip=None):
         self.username, self.password = username, password
         self.bytes_per_s = bytes_per_s
-        self.clip = clip                        # function that returns the video of the titles without one of their own
+        self.clip = clip                        # the Clip of the titles without a video of their own
         self.account = {"auth": 1, "status": "Active", "exp_date": str(int(time.time()) + 90 * 86400),
                         "is_trial": "0", "max_connections": "1"}
         self.active_elsewhere = 0               # somebody watching television on the same line
@@ -113,6 +112,8 @@ class Provider:
         self.closing.set()
         self.httpd.shutdown()
         self.httpd.server_close()
+        if self.clip:
+            self.clip.close()
 
     def video(self, kind, ident):
         own = self.catalogue.files.get((kind, ident), "")
@@ -289,40 +290,59 @@ PICTURE = ("gradients=s=1920x1080:r=24:d=%d:n=5:speed=0.012:seed=7:c0=0xD9A05B:c
            "[plain][grain]overlay=0:440")
 
 
-def make_clip(ffmpeg, path, seconds=CLIP_SECONDS):
-    """The video that every title downloads, with two audio tracks and subtitles. False when ffmpeg cannot make it."""
-    subtitles = path + ".srt"
-    with open(subtitles, "w", encoding="utf-8") as f:
-        f.write("1\n00:00:01,000 --> 00:00:06,000\nThis clip was made on your computer.\n")
-    tone = "sine=frequency=%d:duration=%d,volume=0.2,aformat=channel_layouts=stereo"
-    command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-               "-f", "lavfi", "-i", PICTURE % seconds,
-               "-f", "lavfi", "-i", tone % (220, seconds), "-f", "lavfi", "-i", tone % (330, seconds), "-i", subtitles,
-               "-map", "0:v", "-map", "1:a", "-map", "2:a", "-map", "3:s", "-c:v", "libx264", "-preset", "ultrafast",
-               "-b:v", "12M", "-minrate", "12M", "-maxrate", "12M", "-bufsize", "12M", "-x264-params", "nal-hrd=cbr",
-               "-pix_fmt", "yuv420p", "-c:a", "aac", "-c:s", "srt",
-               "-metadata:s:a:0", "language=eng", "-metadata:s:a:1", "language=spa", "-metadata:s:s:0", "language=eng",
-               "-f", "matroska", path + ".part"]
-    try:
-        done = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
-    except (OSError, subprocess.SubprocessError):
-        return False
-    if done.returncode == 0:
-        os.replace(path + ".part", path)
-    return done.returncode == 0
+class Clip:
+    """The video that every title downloads, with two audio tracks and subtitles. ffmpeg makes it the first time."""
+
+    def __init__(self, tools, path):
+        self.tools, self.path = tools, path
+        self.making = threading.Lock()          # whoever comes in the meantime waits for the same clip
+        self.process, self.closed = None, False
+
+    def __call__(self):
+        with self.making:
+            if os.path.exists(self.path) or self._make():
+                return self.path
+        if not self.closed:
+            log("The demo clip could not be made", "WARN")
+        return None
+
+    def close(self):
+        """An ffmpeg still at work would keep the folder of the demo busy, and Windows would not delete it."""
+        self.closed = True
+        if self.process is not None:
+            platforms.kill(self.process)
+        with self.making:
+            pass
+
+    def _make(self, seconds=CLIP_SECONDS) -> bool:
+        if not self.tools.ffmpeg or self.closed:
+            return False
+        subtitles, half = self.path + ".srt", self.path + ".part"
+        with open(subtitles, "w", encoding="utf-8") as f:
+            f.write("1\n00:00:01,000 --> 00:00:06,000\nThis clip was made on your computer.\n")
+        tone = "sine=frequency=%d:duration=%d,volume=0.2,aformat=channel_layouts=stereo"
+        try:
+            self.process = platforms.start([
+                self.tools.ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+                "-f", "lavfi", "-i", PICTURE % seconds, "-f", "lavfi", "-i", tone % (220, seconds),
+                "-f", "lavfi", "-i", tone % (330, seconds), "-i", subtitles,
+                "-map", "0:v", "-map", "1:a", "-map", "2:a", "-map", "3:s", "-c:v", "libx264", "-preset", "ultrafast",
+                "-b:v", "12M", "-minrate", "12M", "-maxrate", "12M", "-bufsize", "12M", "-x264-params", "nal-hrd=cbr",
+                "-pix_fmt", "yuv420p", "-c:a", "aac", "-c:s", "srt", "-metadata:s:a:0", "language=eng",
+                "-metadata:s:a:1", "language=spa", "-metadata:s:s:0", "language=eng", "-f", "matroska", half])
+        except OSError:
+            return False
+        if self.closed:                         # it closed just as this one was starting
+            platforms.kill(self.process)
+        code, _ = platforms.follow(self.process, lambda line: None, timeout=300)
+        if code == 0:
+            os.replace(half, self.path)
+        return code == 0
 
 
 def start_demo(app):
     """Starts the made-up provider and leaves the app signed in, with a folder and a device already chosen."""
-    lock, path = threading.Lock(), os.path.join(app.data_dir, "clip.mkv")
-
-    def clip():
-        with lock:
-            if not os.path.exists(path) and not (app.tools.ffmpeg and make_clip(app.tools.ffmpeg, path)):
-                log("The demo clip could not be made", "WARN")
-                return None
-        return path
-
+    clip = Clip(app.tools, os.path.join(app.data_dir, "clip.mkv"))
     provider = Provider(bytes_per_s=6 * 1000 * 1000, clip=clip)
     with open(os.path.join(HERE, "titles.json"), encoding="utf-8") as f:
         provider.catalogue = Catalogue(json.load(f), provider.url)

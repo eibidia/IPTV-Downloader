@@ -9,6 +9,7 @@ import shutil
 import signal
 import sys
 import tempfile
+import threading
 import time
 
 from . import APP_NAME, __version__, platforms
@@ -54,14 +55,25 @@ def arguments(argv):
 def main(argv=None) -> int:
     args = arguments(argv)
     demo_dir = tempfile.mkdtemp(prefix="iptv-downloader-demo-") if args.demo else None
+    finished = threading.Event()
     try:
-        return run(args, demo_dir)
+        return run(args, demo_dir, finished)
     finally:
         if demo_dir:
-            shutil.rmtree(demo_dir, ignore_errors=True)
+            delete_folder(demo_dir)
+        finished.set()
 
 
-def run(args, demo_dir) -> int:
+def delete_folder(path):
+    """Windows does not delete what is still open, and a program that has just been stopped takes a moment to let go."""
+    for _ in range(20):
+        shutil.rmtree(path, ignore_errors=True)
+        if not os.path.exists(path):
+            break
+        time.sleep(0.2)
+
+
+def run(args, demo_dir, finished) -> int:
     data_dir = os.path.abspath(os.path.expanduser(
         demo_dir or args.data_dir or os.environ.get("IPTVD_DATA_DIR") or platforms.data_folder()))
     os.makedirs(data_dir, mode=0o700, exist_ok=True)
@@ -92,9 +104,10 @@ def run(args, demo_dir) -> int:
         from .demo import start_demo
         provider = start_demo(app)
     write_json(info_path, {"pid": os.getpid(), "port": app.port, "token": app.token})
-    for name in ("SIGINT", "SIGTERM", "SIGHUP"):
+    for name in ("SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK"):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), lambda *_: app.stopping.set())
+    platforms.when_window_closes(lambda: (app.stopping.set(), finished.wait(5)))
     app.start_threads()
     log("%s %s on port %d" % (APP_NAME, __version__, app.port))
     show(app.url(), not args.no_browser, "%s is running. If your browser does not open, go to:" % APP_NAME)

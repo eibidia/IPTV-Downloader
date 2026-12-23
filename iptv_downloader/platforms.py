@@ -204,6 +204,25 @@ def kill(process):
         pass
 
 
+_window_handler = None
+
+
+def when_window_closes(stop):
+    """Closing its window ends a program on Windows without Python finding out. This calls `stop`, which has about
+    five seconds to leave things tidy. In the other systems closing the terminal arrives as a signal."""
+    global _window_handler
+    if not WINDOWS:
+        return
+
+    def handler(event):
+        if event < 2:               # Ctrl+C and Ctrl+Break: signals take care of those
+            return False
+        stop()
+        return True
+    _window_handler = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.DWORD)(handler)
+    ctypes.windll.kernel32.SetConsoleCtrlHandler(_window_handler, True)
+
+
 _silicon = None
 
 
