@@ -15,6 +15,7 @@ from iptv_downloader.demo import Catalogue, Clip, Provider
 from .helpers import TOOLS, Browser, Case, ServedCase, clip, needs_ffmpeg, noise, tracks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENGLISH = {**{k: v for k, v in os.environ.items() if k not in ("LC_ALL", "LC_MESSAGES")}, "LANG": "en_US.UTF-8"}
 
 
 def picture_md5(path):
@@ -239,7 +240,7 @@ class Program(Case):
     def start(self, *more, **env):
         """(process, everything it prints, a browser that has opened its address)."""
         process = subprocess.Popen([sys.executable, "-m", "iptv_downloader", "--no-browser"] + list(more), cwd=ROOT,
-                                   env=dict(os.environ, PYTHONIOENCODING="utf-8", **env), stdout=subprocess.PIPE,
+                                   env=dict(ENGLISH, PYTHONIOENCODING="utf-8", **env), stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT)
         self.running.append(process)
         lines = []
@@ -276,6 +277,19 @@ class Program(Case):
         self.assertFalse(os.path.exists(self.path("data", "server.json")))
         with open(self.path("data", "log.txt"), encoding="utf-8") as f:
             self.assertIn("Closed", f.read())
+
+    def test_the_language_of_the_terminal(self):
+        """It is the computer's, until someone chooses one in the app."""
+        data = ("--data-dir", self.path("data"))
+        _, first, page = self.start(*data, LC_ALL="es_ES.UTF-8")
+        self.assertIn("está en marcha".encode(), b"".join(first))
+        self.start(*data)
+        page.post("/api/settings", {"lang": "es"})
+        _, second, _ = self.start(*data)
+        self.assertIn("ya estaba en marcha".encode(), b"".join(second))
+        help_text = subprocess.run([sys.executable, "-m", "iptv_downloader", "--help"], cwd=ROOT, stdout=subprocess.PIPE, timeout=30,
+                                   env=dict(ENGLISH, PYTHONIOENCODING="utf-8", IPTVD_DATA_DIR=self.path("data"))).stdout
+        self.assertIn("puerto en 127.0.0.1".encode(), help_text)
 
     @unittest.skipIf(platforms.WINDOWS, "Windows has no such signal")
     def test_closing_it_from_the_terminal(self):
@@ -342,7 +356,7 @@ class Program(Case):
     def test_a_port_that_is_taken(self):
         port = self.provider.httpd.server_address[1]
         done = subprocess.run([sys.executable, "-m", "iptv_downloader", "--no-browser", "--port", str(port), "--data-dir",
-                               self.path("data")], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+                               self.path("data")], cwd=ROOT, env=ENGLISH, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
         self.assertEqual((done.returncode, b"Port %d cannot be used" % port in done.stderr), (1, True))
 
     def test_help(self):

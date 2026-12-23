@@ -188,8 +188,7 @@ details .fields { padding-top: .875rem; }
 .setup > .err { margin-top: 1rem; }
 .skip-line { margin-top: .875rem; }
 .setup-title { grid-row: 1 / span 3; }
-.lang-line { display: flex; align-items: baseline; gap: .75rem; margin-top: 3rem; }
-.lang-line .select { min-width: 9rem; }
+.setup-title .langs { margin-top: .75rem; font-size: 1rem; }
 
 .needs { display: grid; justify-items: start; gap: .5rem; max-width: 36rem; padding: 1.125rem 1.25rem 1.25rem; border: 1px solid var(--ink); border-radius: 3px; }
 .needs span { color: var(--soft); }
@@ -232,6 +231,11 @@ details .fields { padding-top: .875rem; }
 .brand { text-align: right; }
 .brand p:first-child { font-weight: 600; }
 .brand p + p { color: var(--soft); font-size: .8125rem; line-height: 1.125rem; }
+/* The languages of the app. The one in use stands out, like the view in the menu. */
+.langs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1rem; font-size: .8125rem; line-height: 1.5rem; }
+.langs button { padding: 0; border: 0; background: none; color: var(--soft); cursor: pointer; }
+.langs button:hover, .langs button[aria-current] { color: var(--ink); }
+.langs button[aria-current] { font-weight: 600; cursor: default; }
 .top-in { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1.75rem; }
 .nav { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1.75rem; }
 .nav a { color: var(--soft); text-decoration: none; }
@@ -253,6 +257,7 @@ details .fields { padding-top: .875rem; }
 
 .tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; }
 .tools .btn { padding: .5rem 0; }
+.tools .soft { overflow-wrap: anywhere; }
 .tools .search { flex: 1 1 9rem; min-width: 0; max-width: 13.75rem; margin-left: auto; text-overflow: ellipsis; }
 
 .state-msg { display: grid; justify-items: start; gap: .5rem; max-width: 34rem; padding: .5rem 0 2rem; }
@@ -523,19 +528,19 @@ dialog .toast { outline: 1px solid var(--sheet); }
   .plain, #screen-setup { padding: 2.5rem var(--pad); }
   .setup > *, .beside, #panel-in > .axis > h2 { grid-column: 1; }
   .setup-title { grid-row: auto; }
+  .setup-title .langs { justify-content: flex-start; margin: .25rem 0 .5rem; }
+  .langs button { min-height: 2.75rem; }
   .btn::after { inset: -.75rem -.5rem; }   /* 44 px high, for a finger */
   input[type="text"], input[type="password"], input[type="search"], select { min-height: 2.75rem; }
 
-  .brand, .line p { display: none; }
-  .top { padding: .5rem var(--pad) .25rem; }
-  .top-in { position: relative; gap: 0 1.25rem; padding-bottom: 2.75rem; }
-  .nav { gap: 0 1.25rem; }
-  .nav a { padding: .625rem 0; }
-  .nav-note { position: absolute; bottom: .75rem; left: 0; max-width: calc(100% - 9.5rem); white-space: normal; }
-  .top-in:has(.line .btn.solid) .nav-note { max-width: calc(100% - 12rem); }
-  .line { position: absolute; right: 0; bottom: .5rem; min-height: 0; }
+  .brand { display: flex; align-items: center; justify-content: space-between; }
+  .brand p + p, .line p { display: none; }
+  .top { padding: .25rem var(--pad); }
+  .top-in, .nav { gap: 0 1.25rem; }
+  .nav a, .line { padding: .625rem 0; }
+  .line { min-height: 0; }
   .line .btn { margin: 0; font-size: .9375rem; }
-  .line .btn.solid { margin: 0; padding-inline: .75rem; }
+  .line .btn.solid { margin: -.375rem 0; padding-inline: .75rem; }
   .strip { padding: .75rem var(--pad); }
   .view { padding: 1rem calc(var(--pad) - var(--bar, 0px)) 2.5rem var(--pad); }
 
@@ -595,6 +600,13 @@ dialog .toast { outline: 1px solid var(--sheet); }
   .set-body { margin-top: .5rem; }
   .pair { grid-template-columns: minmax(0, 1fr); }
   .toasts { left: 1.25rem; width: min(24rem, calc(100vw - 2.5rem)); }
+}
+/* The pause no longer fits beside the menu: it goes underneath, with what is left on its other side. */
+@media (max-width: 44em) {
+  .top-in { position: relative; padding-bottom: 2.75rem; }
+  .nav-note { position: absolute; bottom: .75rem; left: 0; max-width: calc(100% - 9.5rem); white-space: normal; }
+  .top-in:has(.line .btn.solid) .nav-note { max-width: calc(100% - 12rem); }
+  .line { position: absolute; right: 0; bottom: 0; }
 }
 @media (max-width: 36em) {
   :root { --big: clamp(1.875rem, 10.25vw, 2.5rem); --fig: calc(var(--big) * 3.7); }

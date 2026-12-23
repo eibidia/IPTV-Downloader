@@ -25,7 +25,11 @@
 <!-- Signing in and the first run -->
 <main id="screen-setup" class="plain" hidden>
   <div class="axis">
-    <div class="setup-title"><h1 id="setup-title" tabindex="-1"></h1><p id="setup-step" class="count"></p></div>
+    <div class="setup-title">
+      <h1 id="setup-title" tabindex="-1"></h1>
+      <p id="setup-step" class="count"></p>
+      <div class="langs" role="group" data-t-label="set.lang"></div>
+    </div>
     <div id="setup-body" class="setup"></div>
   </div>
 </main>
@@ -34,7 +38,11 @@
   <button id="skip" class="skip" type="button" data-t="nav.skip"></button>
 
   <header class="top axis">
-    <div class="brand"><p>IPTV Downloader</p><p id="brand-note" data-t="demo.note" hidden></p></div>
+    <div class="brand">
+      <p>IPTV Downloader</p>
+      <p id="brand-note" data-t="demo.note" hidden></p>
+      <div class="langs" role="group" data-t-label="set.lang"></div>
+    </div>
     <div class="top-in">
       <nav class="nav" data-t-label="nav.label">
         <a href="#/movies" data-view="movies" data-t="nav.movies"></a>

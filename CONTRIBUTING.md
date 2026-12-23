@@ -75,7 +75,6 @@ Add a line to [`devices.json`](iptv_downloader/devices.json), in its brand and n
 1. Copy `web/locales/en.json` with the code of the new language, for instance `fr.json`, and translate the values. What goes between braces, like `{title}`, stays as it is.
 2. Add the language to `LANGS`, at the top of `web/js/i18n.js`.
 3. Add the names of the folders to `FOLDERS`, in `names.py`.
-4. Add the message for closed tabs to `CLOSED`, in `server.py`.
 
 `python3 -m unittest tests.test_locales` tells you if anything is missing.
 

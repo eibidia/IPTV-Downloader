@@ -67,7 +67,11 @@ for python in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3 
   [ -x "$python" ] && "$python" -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>/dev/null && break
 done
 if [ -z "$python" ]; then
-  osascript -e 'display alert "IPTV Downloader" message "It needs Python 3.9 or later. You can install it with: brew install python"' >/dev/null
+  case "$(defaults read -g AppleLanguages 2>/dev/null | tr -d ' (\n"')" in
+    es*) message="Necesita Python 3.9 o posterior. Puedes instalarlo con: brew install python" ;;
+    *) message="It needs Python 3.9 or later. You can install it with: brew install python" ;;
+  esac
+  osascript -e "display alert \"IPTV Downloader\" message \"$message\"" >/dev/null
   exit 1
 fi
 # What it prints includes the key to get in, so only the errors are kept.

@@ -12,9 +12,9 @@ import tempfile
 import threading
 import time
 
-from . import APP_NAME, __version__, platforms
+from . import APP_NAME, __version__, names, platforms
 from .app import App
-from .common import log, read_json, unlink, write_json
+from .common import log, read_json, to_str, unlink, write_json
 from .server import COOKIE, HEADER, serve
 
 
@@ -41,18 +41,34 @@ def show(url, browser, note):
             pass
 
 
+def data_folder(given=None) -> str:
+    return os.path.abspath(os.path.expanduser(given or os.environ.get("IPTVD_DATA_DIR") or platforms.data_folder()))
+
+
+def texts(data_dir) -> dict:
+    """What the terminal says, in the language chosen in the app. Until someone chooses, in the computer's."""
+    stored = read_json(os.path.join(data_dir, "config.json"))
+    chosen = stored.get("lang") if isinstance(stored, dict) else None
+    return names.texts(to_str(chosen) or platforms.language())
+
+
 def arguments(argv):
-    parser = argparse.ArgumentParser(prog="iptv-downloader", description="Download the movies and series of your IPTV "
-                                     "provider and fit them to your phone or tablet.")
-    parser.add_argument("--port", type=int, default=0, help="port on 127.0.0.1 (a free one by default)")
-    parser.add_argument("--no-browser", action="store_true", help="do not open the browser")
-    parser.add_argument("--data-dir", help="where settings, queue and half-done downloads are kept")
-    parser.add_argument("--demo", action="store_true", help="try it with a made-up provider; leaves nothing behind")
-    parser.add_argument("--version", action="version", version="%s %s" % (APP_NAME, __version__))
+    words = texts(data_folder())
+    parser = argparse.ArgumentParser(prog="iptv-downloader", description=words["cli.about"], add_help=False)
+    options = parser.add_argument_group(words["cli.options"])
+    options.add_argument("-h", "--help", action="help", help=words["cli.help"])
+    options.add_argument("--port", type=int, default=0, help=words["cli.port"])
+    options.add_argument("--no-browser", action="store_true", help=words["cli.no_browser"])
+    options.add_argument("--data-dir", help=words["cli.data_dir"])
+    options.add_argument("--demo", action="store_true", help=words["cli.demo"])
+    options.add_argument("--version", action="version", version="%s %s" % (APP_NAME, __version__), help=words["cli.version"])
     return parser.parse_args(argv)
 
 
 def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")        # a terminal without accents is no reason to stop
     args = arguments(argv)
     demo_dir = tempfile.mkdtemp(prefix="iptv-downloader-demo-") if args.demo else None
     finished = threading.Event()
@@ -74,10 +90,10 @@ def delete_folder(path):
 
 
 def run(args, demo_dir, finished) -> int:
-    data_dir = os.path.abspath(os.path.expanduser(
-        demo_dir or args.data_dir or os.environ.get("IPTVD_DATA_DIR") or platforms.data_folder()))
+    data_dir = data_folder(demo_dir or args.data_dir)
     os.makedirs(data_dir, mode=0o700, exist_ok=True)
     log.open(data_dir)
+    words = texts(data_dir)
     info_path = os.path.join(data_dir, "server.json")
 
     deadline = time.time() + 20
@@ -87,10 +103,10 @@ def run(args, demo_dir, finished) -> int:
             break
         url = running_copy(read_json(info_path))
         if url:
-            show(url, not args.no_browser, "%s was already running. Opening it again:" % APP_NAME)
+            show(url, not args.no_browser, words["cli.again"])
             return 0
         if time.time() > deadline:
-            print("Another copy of %s is running and does not answer." % APP_NAME, file=sys.stderr)
+            print(words["cli.stuck"], file=sys.stderr)
             return 1
         time.sleep(0.2)
 
@@ -98,7 +114,7 @@ def run(args, demo_dir, finished) -> int:
     try:
         httpd = serve(app, args.port)
     except OSError as e:
-        print("Port %d cannot be used: %s" % (args.port, e.strerror), file=sys.stderr)
+        print(words["cli.port_taken"].format(port=args.port, why=e.strerror), file=sys.stderr)
         return 1
     if demo_dir:
         from .demo import start_demo
@@ -110,7 +126,7 @@ def run(args, demo_dir, finished) -> int:
     platforms.when_window_closes(lambda: (app.stopping.set(), finished.wait(5)))
     app.start_threads()
     log("%s %s on port %d" % (APP_NAME, __version__, app.port))
-    show(app.url(), not args.no_browser, "%s is running. If your browser does not open, go to:" % APP_NAME)
+    show(app.url(), not args.no_browser, words["cli.running"])
 
     while not app.stopping.wait(1.0):
         app.awake.keep(app.is_working())

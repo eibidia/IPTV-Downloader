@@ -27,7 +27,10 @@ class Door(ServedCase):
         status, headers, page = self.page.raw("GET", "/", headers=self.ALONE)
         self.assertEqual((status, headers["Content-Type"]), (401, "text/html; charset=utf-8"))
         self.assertIn(b"not open in this tab", page)
-        self.assertIn("pestaña".encode(), self.page.raw("GET", "/", headers=dict(self.ALONE, **{"Accept-Language": "es-ES"}))[2])
+        spanish = dict(self.ALONE, **{"Accept-Language": "es-ES"})
+        self.assertIn("pestaña".encode(), self.page.raw("GET", "/", headers=spanish)[2])
+        self.app.config["lang"] = "en"          # the one chosen in the app goes before the browser's
+        self.assertIn(b"not open in this tab", self.page.raw("GET", "/", headers=spanish)[2])
         for cookie in (None, "iptvd_session=" + "0" * 64, "other=" + self.app.token):
             status, _, answer = self.page.raw("GET", "/api/session", headers={"Cookie": cookie})
             self.assertEqual((status, json.loads(answer)["error"]["id"]), (401, "err.reopen"))

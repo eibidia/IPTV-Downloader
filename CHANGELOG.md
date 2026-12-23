@@ -2,6 +2,22 @@
 
 Each version lists what changes for whoever uses the app. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the numbers follow [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- The language of the app, English or Spanish, is at the top of every screen. Before, it was only in Settings and at the end of the first run.
+- The messages in the terminal and the ones from the Mac app come in both languages.
+
+### Changed
+
+- Switching language keeps the category, the search and the place in the list you were at. In the first run it also keeps what you had typed.
+- In a window that takes up half the screen, the pause button goes beside the menu.
+
+### Fixed
+
+- A long folder path no longer runs off the side of a narrow window.
+
 ## [1.0.0] - 2026-12-23
 
 First public version.
@@ -18,4 +34,5 @@ First public version.
 - macOS, Windows and Linux, and an app with its own icon for the Mac.
 - A demo that works without an account.
 
+[1.1.0]: https://github.com/eibidia/IPTV-Downloader/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eibidia/IPTV-Downloader/releases/tag/v1.0.0

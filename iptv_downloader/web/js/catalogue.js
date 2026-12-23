@@ -49,6 +49,13 @@ export function enterCatalogue(type) {
   if (!same) paintCategories(type);
   applyFilter(type, same);
 }
+/** Only the words change: the category, the search and the place in the list stay as they were. */
+on('language', () => {
+  if (!painted) return;
+  paintCategories(painted);
+  applyFilter(painted, true);
+  if (!CAT[painted].filtered.length) showNothing(painted);
+});
 const showLoading = () => showMessage({ title: t('cat.loading'), text: t('cat.loading_text') });
 
 /** Asks the server for the list. refresh: the server asks the provider again. */

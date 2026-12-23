@@ -59,6 +59,18 @@ class Processes(Case):
         self.assertEqual(platforms.output([self.path("nothing")]), b"")
 
 
+class Language(unittest.TestCase):
+    def test_the_one_of_the_computer(self):
+        for said, lang in (({"LANG": "es_ES.UTF-8"}, "es"), ({"LANG": "es_ES.UTF-8", "LC_ALL": "en_GB.UTF-8"}, "en"),
+                           ({"LANG": "es_ES.UTF-8", "LC_ALL": ""}, "es"), ({"LC_MESSAGES": "pt_BR", "LANG": "es_ES"}, "pt")):
+            with self.subTest(said), mock.patch.dict(os.environ, said, clear=True):
+                self.assertEqual(platforms.language(), lang)
+        with mock.patch.dict(os.environ):
+            for name in ("LC_ALL", "LC_MESSAGES", "LANG"):
+                os.environ.pop(name, None)
+            self.assertRegex(platforms.language(), r"^([a-z]{2})?$")        # what macOS and Windows say, if they do
+
+
 class Folders(Case):
     def test_places_exist(self):
         found = platforms.places()

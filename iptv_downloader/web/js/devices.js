@@ -16,29 +16,36 @@ async function save(body) {
   return settings.devices.find((d) => d.id === saved);
 }
 
+let last = {};      // where the list was left: the brand, what was searched for and the form that was open
 /** The list, as an element with two columns: brands on the left and their models on the right.
-    done(device) is called once it is saved. use: it becomes the usual one. */
-export function devicePicker({ use, done }) {
+    done(device) is called once it is saved. use: it becomes the usual one. again: it goes on from where it was left. */
+export function devicePicker({ use, done, again }) {
+  if (!again) last = {};
+  const at = last;
   const brands = h('nav', { class: 'cats', 'aria-label': t('device.brands') });
   const search = h('input', { type: 'search', class: 'search', id: 'device-search', autocomplete: 'off', spellcheck: 'false',
-    placeholder: t('device.search'), 'aria-label': t('device.search') });
+    value: at.query || '', placeholder: t('device.search'), 'aria-label': t('device.search') });
   const list = h('ul', { class: 'models' });
   const message = h('div', { hidden: true });
   const right = h('div', { class: 'pick-list' });
   const el = h('div', { class: 'axis picker' }, h('div', { class: 'side' }, brands), right);
-  const edit = (device) => right.replaceChildren(deviceForm(device, { use, done, back: showList }));
+  const edit = (device) => {
+    at.form = { device };
+    right.replaceChildren(deviceForm(device, { use, done, back: showList }));
+  };
   const byHand = button(t('device.by_hand'), () => edit(null));
-  let brand = null;
 
   function showList() {
+    at.form = null;
     right.replaceChildren(h('div', { class: 'tools' }, search, byHand), list, message);
     paint();
   }
   function paint() {
+    at.query = search.value;
     const terms = norm(search.value).split(/\s+/).filter(Boolean);
     const found = terms.length
       ? groups.flatMap((g) => g.devices.filter((d) => terms.every((term) => norm(`${groupName(g)} ${d.name}`).includes(term))))
-      : brand.devices;
+      : at.brand.devices;
     list.replaceChildren(...found.map((d) => h('li', null, h('button', { type: 'button', onclick: () => edit(d) },
       h('span', { text: d.name }), h('span', { class: 'soft', text: screenText(d) })))));
     message.hidden = true;
@@ -47,7 +54,7 @@ export function devicePicker({ use, done }) {
         action: { label: t('device.by_hand'), run: () => edit(null) } });
     }
     for (const b of $$('.cat', brands)) {
-      if (!terms.length && b.dataset.id === brand.id) b.setAttribute('aria-current', 'true');
+      if (!terms.length && b.dataset.id === at.brand.id) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
     }
   }
@@ -61,13 +68,15 @@ export function devicePicker({ use, done }) {
       right.replaceChildren(box);
       return;
     }
-    [brand] = groups;
+    at.brand = at.brand || groups[0];
     brands.replaceChildren(...groups.map((g) => h('button', { class: 'cat', type: 'button', 'data-id': g.id, onclick: () => {
-      brand = g;
+      at.brand = g;
       search.value = '';
       showList();
     } }, h('span', { class: 'cat-name', text: groupName(g) }))));
+    const { form } = at;
     showList();
+    if (form) edit(form.device);
   }
   search.addEventListener('input', paint);
   start();

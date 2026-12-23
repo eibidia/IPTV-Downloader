@@ -36,6 +36,10 @@ export async function useLanguage(lang) {
       else node.textContent = text;
     }
   }
+  for (const button of document.querySelectorAll('.langs button')) {
+    if (button.lang === chosen) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  }
 }
 
 // ---------- Sentences ----------

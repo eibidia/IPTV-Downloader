@@ -1,6 +1,6 @@
 /* The Settings view. Everything is saved as soon as it is changed. */
 import { $, APP, S, button, can, deviceOf, emit, h, loadSettings, on, post, saveSettings } from './core.js';
-import { CODEC_NAME, LANGS, capital, commas, fmtDate, languageName, t, useLanguage } from './i18n.js';
+import { CODEC_NAME, LANGS, capital, commas, fmtDate, languageName, t } from './i18n.js';
 import { askDevice, editDevice, screenText } from './devices.js';
 import { askFolder } from './folders.js';
 import { openFolder } from './downloads.js';
@@ -93,12 +93,7 @@ function devices() {
 }
 
 function languages() {
-  const app = select({ id: 'set-lang', onchange: async (ev) => {
-    const lang = ev.target.value;
-    await useLanguage(lang);
-    await change({ lang });
-    emit('language');
-  } }, Object.entries(LANGS), S.settings.lang);
+  const app = select({ id: 'set-lang', onchange: (ev) => emit('pick-language', ev.target.value) }, Object.entries(LANGS), S.settings.lang);
   const names = S.settings.audio_langs.map((code) => [code, capital(languageName(code))]).sort((a, b) => a[1].localeCompare(b[1]));
   const audio = select({ id: 'set-audio', onchange: (ev) => change({ audio_lang: ev.target.value }) }, names, S.settings.audio_lang);
   return section(t('set.languages'), labelled('set-lang', t('set.lang'), app.el), labelled('set-audio', t('set.audio'), audio.el), hint(t('set.audio_hint')));

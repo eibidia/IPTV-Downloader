@@ -5,7 +5,9 @@ import os
 import re
 import unicodedata
 
-from .common import to_int, to_str
+from .common import read_json, to_int, to_str
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Folder names per language: films, series, one season, a title with no name.
 FOLDERS = {
@@ -46,6 +48,11 @@ def display_name(name) -> str:
 
 def folders(lang) -> tuple:
     return FOLDERS.get(lang) or FOLDERS["en"]
+
+
+def texts(lang) -> dict:
+    """The sentences in that language, or in English. What is said outside the page comes from the same file."""
+    return read_json(os.path.join(HERE, "web", "locales", (lang if lang in FOLDERS else "en") + ".json"))
 
 
 def file_name(name, untitled="Untitled") -> str:

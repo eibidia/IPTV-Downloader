@@ -13,7 +13,7 @@ import threading
 import traceback
 import urllib.parse
 
-from . import __version__, platforms
+from . import __version__, names, platforms
 from .app import browse, make_folder
 from .common import AppError, clean_text, json_bytes, log, msg, to_int, to_str
 from .sources import is_adult
@@ -30,11 +30,6 @@ ITEM = re.compile(r"^/api/downloads/((?:movie|episode)-\d+-[0-9a-f]{6})/([a-z-]+
 DEVICE = re.compile(r"^/api/devices/([a-z0-9-]+)/remove$")
 SERIES = re.compile(r"^/api/series/(\d+)$")
 # Shown to a tab that has no permission, for instance one left open since the day before.
-CLOSED = {
-    "en": ("IPTV Downloader is not open in this tab", "Open it again from its icon or with the same command as before."),
-    "es": ("IPTV Downloader no está abierto en esta pestaña",
-           "Vuelve a abrirlo desde su icono o con el mismo comando de antes."),
-}
 CLOSED_PAGE = """<!doctype html><html lang="%s"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>IPTV Downloader</title><style>body{font:18px/1.5 system-ui,sans-serif;margin:20vh auto 0;max-width:30em;
 padding:0 24px;color:#141414;background:#f2f2f2}h1{font-size:28px;line-height:1.2;margin:0 0 12px}p{margin:0}
@@ -71,10 +66,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self._send(status, text.encode("utf-8"), "text/plain; charset=utf-8")
 
     def _closed(self):
-        lang = to_str(self.headers.get("Accept-Language")).lower()[:2]
-        lang = lang if lang in CLOSED else "en"
-        self._send(401, (CLOSED_PAGE % ((lang,) + CLOSED[lang])).encode("utf-8"), MIME[".html"],
-                   "default-src 'none'; style-src 'unsafe-inline'")
+        lang = self.app.config.get("lang") or to_str(self.headers.get("Accept-Language")).lower()[:2]
+        lang = lang if lang in names.FOLDERS else "en"
+        words = names.texts(lang)
+        page = CLOSED_PAGE % (lang, words["closed.tab_title"], words["closed.tab_text"])
+        self._send(401, page.encode("utf-8"), MIME[".html"], "default-src 'none'; style-src 'unsafe-inline'")
 
     # --- requests ---------------------------------------------------------------------------
 

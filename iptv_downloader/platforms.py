@@ -21,10 +21,21 @@ HOME = os.path.expanduser("~")
 
 if WINDOWS:
     import ctypes
+    import locale
     import msvcrt
     from ctypes import wintypes
 else:
     import fcntl
+
+
+def language() -> str:
+    """The language this computer is in: «es» if it says «es_ES.UTF-8». Empty if it does not say."""
+    found = next(filter(None, map(os.environ.get, ("LC_ALL", "LC_MESSAGES", "LANG"))), "")
+    if WINDOWS and not found:
+        found = locale.windows_locale.get(ctypes.windll.kernel32.GetUserDefaultUILanguage(), "")
+    if MAC and not found:
+        found = output(["defaults", "read", "-g", "AppleLanguages"]).decode("ascii", "ignore").strip(' (\n"')
+    return found[:2].lower()
 
 
 # ---------------------------------------------------------------------------

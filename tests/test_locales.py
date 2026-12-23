@@ -5,7 +5,7 @@ import os
 import re
 import unittest
 
-from iptv_downloader import names, server
+from iptv_downloader import names
 
 PACKAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "iptv_downloader")
 WEB = os.path.join(PACKAGE, "web")
@@ -23,7 +23,7 @@ BUILT = {
     "device.*_hint": ("hevc", "h264"), "folder.place_*": ("movies", "downloads", "icloud", "onedrive", "home"),
     "status.*": ("active", "expired", "banned", "disabled", "trial"),
 }
-SERVER = r'"((?:err|login|download|convert|opt|folder|device|notice)\.[a-z0-9_]+)"'
+SERVER = r'"((?:err|login|download|convert|opt|folder|device|notice|closed|cli)\.[a-z0-9_]+)"'
 
 
 def read(*path):
@@ -67,7 +67,12 @@ class Locales(unittest.TestCase):
         menu = re.search(r"LANGS = \{(.*?)\}", read(WEB, "js", "i18n.js")).group(1)
         self.assertEqual(set(re.findall(r"(\w+):", menu)), set(self.words), "LANGS, in i18n.js")
         self.assertEqual(set(names.FOLDERS), set(self.words), "FOLDERS, in names.py")
-        self.assertEqual(set(server.CLOSED), set(self.words), "CLOSED, in server.py")
+
+    def test_what_is_said_outside_the_page(self):
+        for lang, words in self.words.items():
+            self.assertEqual(names.texts(lang), words)
+        self.assertEqual(names.texts("tlh"), self.words["en"])
+        self.assertEqual(names.texts("../en"), self.words["en"])
 
     def test_the_gaps_are_the_same(self):
         for lang, words in self.words.items():

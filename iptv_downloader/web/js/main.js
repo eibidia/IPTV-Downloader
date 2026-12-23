@@ -1,6 +1,6 @@
 /* The start of the page, what it asks every now and then, the header and the routes. */
-import { $, $$, APP, S, can, emit, get, isCatalogue, loadSettings, on, post, setText } from './core.js';
-import { browserLang, commas, fmtDate, fmtMins, number, say, t, useLanguage } from './i18n.js';
+import { $, $$, APP, S, can, emit, get, h, isCatalogue, loadSettings, on, post, saveSettings, setText } from './core.js';
+import { LANGS, browserLang, commas, fmtDate, fmtMins, number, say, t, useLanguage } from './i18n.js';
 import { CAT, applyFilter, enterCatalogue, load as loadCatalogue, resetCatalogue } from './catalogue.js';
 import { openKey } from './detail.js';
 import { closeMenu, enterDownloads, renderDownloads } from './downloads.js';
@@ -84,6 +84,19 @@ on('quit', async () => {
   try { await post('/api/quit'); } catch (_) { /* it closes anyway */ }
   document.title = APP;
   showMessage(t('closed.title'), t('closed.text'));
+});
+
+/** The languages, each by its own name: under the app's, and under the title of the first run. */
+for (const box of $$('.langs')) {
+  box.append(...Object.entries(LANGS).map(([lang, name]) => h('button', { type: 'button', lang, text: name,
+    onclick: () => emit('pick-language', lang) })));
+}
+/** The fixed texts change first. Whoever has painted others draws them again on hearing «language». */
+on('pick-language', async (lang) => {
+  if (lang === document.documentElement.lang) return;
+  await useLanguage(lang);
+  try { await saveSettings({ lang }); } catch (e) { toastError(e); }
+  emit('language');
 });
 
 /** ffmpeg is missing: a strip under the header until it is there. */
@@ -285,8 +298,9 @@ window.addEventListener('resize', () => {
   for (const id of ['#cat-title', '#setup-title']) fitTitle($(id));
 });
 
-on('language', () => {        // the texts of the page are already in the new one: now, the ones that were painted
-  resetCatalogue();
+on('language', () => {
+  if (S.screen !== 'app') return;
+  showNeeds();
   route();
 });
 on('catalogue', resetCatalogue);

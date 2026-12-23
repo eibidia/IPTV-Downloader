@@ -1,16 +1,17 @@
 /* Signing in and the first run: the provider, where to save and which screen to optimize for. */
-import { $, $$, APP, S, button, can, emit, get, h, loadSettings, post, saveSettings } from './core.js';
-import { LANGS, t, useLanguage } from './i18n.js';
+import { $, $$, APP, S, button, can, emit, get, h, loadSettings, on, post, saveSettings } from './core.js';
+import { say, t } from './i18n.js';
 import { devicePicker } from './devices.js';
 import { folderPicker } from './folders.js';
-import { field, radios, refocus, select, setTitle, showError, showScreen, toast, toastError } from './ui.js';
+import { field, radios, refocus, setTitle, showError, showScreen, toast, toastError } from './ui.js';
 
 const STEPS = ['provider', 'folder', 'device'];
 const body = $('#setup-body');
 let step = 'provider';
 
-/** Shows a step, or enters the app if there is none left. error: why the last account could not get in. */
-export async function enterSetup(name, error) {
+/** Shows a step, or enters the app if there is none left. error: why the last account could not get in.
+    kept: the step was already there, and this is where it was. */
+export async function enterSetup(name, error, kept) {
   if (!name) {
     emit('ready');
     return;
@@ -25,8 +26,7 @@ export async function enterSetup(name, error) {
   setTitle($('#setup-title'), t(step === 'provider' && !first ? 'login.title' : `setup.${step}`));
   $('#setup-step').textContent = first ? t('setup.step', { n: STEPS.indexOf(step) + 1, of: STEPS.length }) : '';
   $('#screen-setup').dataset.step = step;
-  body.replaceChildren(...{ provider: providerStep, folder: folderStep, device: deviceStep }[step](error).filter(Boolean));
-  body.append(languageLine());
+  body.replaceChildren(...{ provider: providerStep, folder: folderStep, device: deviceStep }[step](error, kept).filter(Boolean));
   window.scrollTo(0, 0);
   const at = body.querySelector('[autofocus]');
   if (at) at.focus();
@@ -39,23 +39,25 @@ async function next() {
 }
 const lead = (text) => h('p', { class: 'lead', text });
 
-function languageLine() {
-  const { el } = select({ id: 'setup-lang', onchange: async (ev) => {
-    const lang = ev.target.value;
-    await useLanguage(lang);
-    try { await saveSettings({ lang }); } catch (e) { toastError(e); }
-    const typed = step === 'provider' ? $$('input', body) : [];
-    await enterSetup(step);
-    // The step is drawn again from nothing: what was typed about the provider goes back to its place.
-    for (const was of typed) {
-      const now = $(`#${was.id}`, body);
-      now.value = was.value;
-      if (was.checked !== now.checked) now.click();
-    }
-    refocus($('#setup-lang'));
-  } }, Object.entries(LANGS), document.documentElement.lang);
-  return h('div', { class: 'lang-line' }, h('label', { for: 'setup-lang', class: 'soft', text: t('set.lang') }), el);
-}
+/** In another language the step is drawn again from nothing: what was open and what was typed go back to their place. */
+on('language', async () => {
+  if (S.screen !== 'setup') return;
+  const at = document.activeElement;
+  const typed = $$('input', body);
+  const more = $('details', body);
+  const adding = $('[aria-expanded="true"]', body);       // the name of a new folder
+  const path = $('#folder-path', body);
+  await enterSetup(step, S.session.error && say(S.session.error), { folder: path && path.value });
+  for (const was of typed) {
+    const now = $(`#${was.id}`, body);
+    if (!now) continue;
+    now.value = was.value;
+    if (was.checked !== now.checked) now.click();
+  }
+  if (more) $('details', body).open = more.open;
+  if (adding) $('[aria-expanded]', body).click();
+  setTimeout(() => refocus(at));      // a form takes the focus for itself a moment after it is drawn
+});
 
 // ---------- 1. The provider ----------
 
@@ -155,14 +157,14 @@ function providerStep(error) {
 
 // ---------- 2. Where to save ----------
 
-function folderStep(error) {
+function folderStep(error, kept) {
   return [lead(t('setup.folder_lead')), error && h('p', { class: 'err', role: 'alert', text: error }),
-    folderPicker({ start: S.settings && S.settings.dest_dir, done: () => next().catch(toastError) })];
+    folderPicker({ start: (kept && kept.folder) || (S.settings && S.settings.dest_dir), done: () => next().catch(toastError) })];
 }
 
 // ---------- 3. The screen ----------
 
-function deviceStep() {
+function deviceStep(error, kept) {
   const finish = async () => {
     try {
       await saveSettings({ setup_done: true });
@@ -172,7 +174,7 @@ function deviceStep() {
     }
   };
   return [lead(t('setup.device_lead')), h('p', { class: 'skip-line' }, button(t('setup.device_skip'), finish)),
-    devicePicker({ use: true, done: finish })];
+    devicePicker({ use: true, done: finish, again: !!kept })];
 }
 
 // ---------- What the computer lacks ----------

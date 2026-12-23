@@ -4,13 +4,15 @@
 
 # IPTV Downloader
 
+**English** | **[Español](README.es.md)**
+
 Download the movies and series of your own IPTV subscription,<br>and make copies that fit your phone or tablet.
+
+Descarga las películas y series de tu suscripción de IPTV<br>y haz copias a la medida de tu móvil o tu tableta. **[Léelo en español](README.es.md)**
 
 [![Tests](https://github.com/eibidia/IPTV-Downloader/actions/workflows/tests.yml/badge.svg)](https://github.com/eibidia/IPTV-Downloader/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5f5f5f)](LICENSE)
 [![Python 3.9 or later](https://img.shields.io/badge/python-3.9%2B-5f5f5f)](#install)
-
-English | [Español](README.es.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/hero-dark.webp">
@@ -31,7 +33,7 @@ It runs on your computer and opens in your browser. Nothing in it is tied to one
 - Has 187 screens to choose from, most of them phones and tablets. If yours is missing, you type in its resolution and the app remembers it.
 - Tells you how big the smaller copy will be before making it.
 - Names files the way Plex, Jellyfin and Kodi expect, as in `Series/Show/Season 01/Show - S01E02 - Title.mp4`.
-- Is in English and Spanish, and goes light or dark with your system.
+- Speaks English and Spanish, and you can switch at the top of any screen. It goes light or dark with your system.
 
 ## How it works
 
@@ -101,6 +103,19 @@ pipx install git+https://github.com/eibidia/IPTV-Downloader
 1. Your provider: the server with its port, the username and the password. If all you have is an M3U link with the username and password inside, paste it and the app finds them.
 2. The folder for your movies and series. An external drive is fine.
 3. The phone, tablet or TV you watch on. You can skip it and add as many as you like later, in Settings.
+
+## English or Spanish
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/en/languages-dark.webp">
+    <img src="docs/images/en/languages-light.webp" width="880" alt="The catalog in English and in Spanish. The two languages are under the name of the app, with the one in use in bold">
+  </picture>
+</p>
+
+The app starts in the language of your browser, or in English if it's neither of the two. To change it, click **English** or **Español** at the top of any screen. You stay where you were, and it remembers your choice. What it says in the terminal changes too.
+
+The language of the sound is set apart, in Settings. Until you choose one there, the language of the app goes first in the MP4.
 
 ## Downloading
 

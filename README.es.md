@@ -4,13 +4,13 @@
 
 # IPTV Downloader
 
+**[English](README.md)** | **Español**
+
 Descarga las películas y series de tu suscripción de IPTV<br>y haz copias a la medida de tu móvil o tu tableta.
 
 [![Pruebas](https://github.com/eibidia/IPTV-Downloader/actions/workflows/tests.yml/badge.svg)](https://github.com/eibidia/IPTV-Downloader/actions/workflows/tests.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-5f5f5f)](LICENSE)
 [![Python 3.9 o posterior](https://img.shields.io/badge/python-3.9%2B-5f5f5f)](#instalación)
-
-[English](README.md) | Español
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/es/hero-dark.webp">
@@ -31,7 +31,7 @@ Funciona en tu ordenador y se abre en el navegador. Vale para cualquier proveedo
 - Trae 187 pantallas para elegir, casi todas de móviles y tabletas. Si falta la tuya, escribes su resolución y la app se la guarda.
 - Te dice cuánto ocupará la copia pequeña antes de hacerla.
 - Pone a los ficheros el nombre que esperan Plex, Jellyfin y Kodi, como en `Series/Serie/Temporada 01/Serie - S01E02 - Título.mp4`.
-- Está en español y en inglés, y se ve clara u oscura según tengas el sistema.
+- Habla español e inglés, y el idioma se cambia arriba, en cualquier pantalla. Se ve clara u oscura según tengas el sistema.
 
 ## Cómo funciona
 
@@ -101,6 +101,19 @@ pipx install git+https://github.com/eibidia/IPTV-Downloader
 1. Tu proveedor: el servidor con su puerto, el usuario y la contraseña. Si solo tienes un enlace M3U con el usuario y la contraseña dentro, pégalo y la app los encuentra.
 2. La carpeta para tus películas y series. Puede estar en un disco externo.
 3. El móvil, la tableta o la tele donde las ves. Puedes saltarte este paso y añadir luego los que quieras en Ajustes.
+
+## En español o en inglés
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/es/languages-dark.webp">
+    <img src="docs/images/es/languages-light.webp" width="880" alt="El catálogo en español y en inglés. Los dos idiomas están debajo del nombre de la app, con el que se está usando en negrita">
+  </picture>
+</p>
+
+La app arranca en el idioma de tu navegador, o en inglés si no es ninguno de los dos. Para cambiarlo, pulsa **Español** o **English** arriba, en cualquier pantalla. Te quedas donde estabas y la próxima vez se acuerda. Lo que dice en el terminal también cambia.
+
+El idioma del sonido se elige aparte, en Ajustes. Mientras no elijas uno, en el MP4 va primero el de la app.
 
 ## Descargar
 
