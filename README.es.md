@@ -14,7 +14,7 @@ Descarga las películas y series de tu suscripción de IPTV<br>y haz copias a la
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/es/hero-dark.webp">
-  <img src="docs/images/es/hero-light.webp" width="880" alt="Un portátil con la vista Descargas, que dice cuántos minutos le quedan a cada película, junto a una tableta y un móvil que reproducen una película">
+  <img src="docs/images/es/hero-light.webp" width="880" alt="Un portátil con la vista Descargas, que dice cuántos minutos le quedan a cada película, junto a un móvil con una película y el botón de reproducir encima">
 </picture>
 
 </div>
