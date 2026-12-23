@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#C9B79C" d="M0 0h300v450H0z"/>
+<path fill="#2A2320" d="M128 20h44l-8 60h-28z"/><path fill="#2A2320" d="M118 10h64v14h-64z"/><circle cx="150" cy="178" r="100" fill="#2A2320"/><circle cx="150" cy="178" r="80" fill="#8C3B2A"/><circle cx="150" cy="178" r="58" fill="#2A2320"/><circle cx="150" cy="178" r="24" fill="#E8C66B"/><path fill="#2A2320" d="M36 262h228v24H36z"/><path fill="#8C3B2A" d="m60 340 22-54h136l22 54z"/><path stroke="#C9B79C" stroke-width="6" d="m104 340 14-54M150 340v-54M196 340l-14-54"/>
+<text fill="#2A2320" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">The General</tspan></text>
+<text fill="#2A2320" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">1926</text>
+</svg>

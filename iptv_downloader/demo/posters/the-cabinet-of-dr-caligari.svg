@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#D7CFBE" d="M0 0h300v450H0z"/>
+<path fill="#17161A" d="M0 330 24 90l64-50 22 120 34-80 40 70 26-110 70 30 20 260z"/><path fill="#D7CFBE" d="m46 120 26-14 6 46-30 6zM196 110l30-20 10 48-36 10zM132 178l26-8-2 46-30 2z"/><path fill="#C2942F" d="m118 330 24-96 40 4 6 92z"/><path fill="#17161A" d="m140 330 6-58q14-14 22 2l2 56z"/><path stroke="#17161A" stroke-width="5" d="m46 138 32-6M60 112l4 44M198 124l36-10M212 98l6 46"/>
+<text fill="#17161A" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="370">The Cabinet of</tspan><tspan x="24" y="406">Dr. Caligari</tspan></text>
+<text fill="#17161A" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">1920</text>
+</svg>

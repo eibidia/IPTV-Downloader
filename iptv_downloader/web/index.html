@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>IPTV Downloader</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/js/main.js" type="module"></script>
+</head>
+<body>
+<!-- Texts: data-t puts the sentence with that id, data-t-label an aria-label and data-t-hint a placeholder.
+     They are all in locales/. -->
+
+<main id="screen-boot" class="plain">
+  <div class="axis"><h1 data-fit="m">IPTV Downloader</h1><p class="lead" data-t="boot.loading"></p></div>
+</main>
+
+<!-- The app has been closed, or this tab has no permission -->
+<main id="screen-message" class="plain" hidden>
+  <div class="axis"><h1 id="message-title"></h1><p id="message-text" class="lead"></p></div>
+</main>
+
+<!-- Signing in and the first run -->
+<main id="screen-setup" class="plain" hidden>
+  <div class="axis">
+    <div class="setup-title"><h1 id="setup-title" tabindex="-1"></h1><p id="setup-step" class="count"></p></div>
+    <div id="setup-body" class="setup"></div>
+  </div>
+</main>
+
+<div id="screen-app" class="app" hidden>
+  <button id="skip" class="skip" type="button" data-t="nav.skip"></button>
+
+  <header class="top axis">
+    <div class="brand"><p>IPTV Downloader</p><p id="brand-note" data-t="demo.note" hidden></p></div>
+    <div class="top-in">
+      <nav class="nav" data-t-label="nav.label">
+        <a href="#/movies" data-view="movies" data-t="nav.movies"></a>
+        <a href="#/series" data-view="series" data-t="nav.series"></a>
+        <a href="#/downloads" data-view="downloads"><span data-t="nav.downloads"></span> <span id="nav-note" class="nav-note" hidden></span></a>
+        <a href="#/settings" data-view="settings" data-t="nav.settings"></a>
+      </nav>
+      <section class="line" data-t-label="line.label">
+        <button id="btn-pause" class="btn" type="button" aria-describedby="pause-help" data-t="line.pause"></button>
+        <p id="line-text"></p>
+        <p id="line-note"></p>
+        <p id="pause-help" class="sr-only"></p>
+      </section>
+    </div>
+  </header>
+
+  <div id="offline" class="strip" role="alert" data-t="closed.lost" hidden></div>
+  <div id="needs" class="strip quiet" hidden></div>
+
+  <main id="main" class="main">
+    <!-- Movies and series -->
+    <section id="view-catalog" class="view axis" tabindex="-1" aria-labelledby="cat-title" hidden>
+      <div class="side">
+        <h1 id="cat-title"></h1>
+        <p id="cat-count" class="count"></p>
+        <nav id="cats" class="cats" data-t-label="cat.categories"></nav>
+      </div>
+      <div>
+        <div class="tools stuck">
+          <button id="btn-refresh" class="btn" type="button" data-t="cat.refresh"></button>
+          <input id="search" class="search" type="search" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="grid" class="grid"></div>
+        <div id="grid-msg" class="state-msg" hidden></div>
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="view-downloads" class="view" tabindex="-1" aria-labelledby="dl-title" hidden>
+      <div class="axis head">
+        <h1 id="dl-title" data-t="nav.downloads"></h1>
+        <div>
+          <p id="left-sum" class="lead" hidden></p>
+          <div class="tools">
+            <span id="dest" class="soft"></span>
+            <button id="btn-open-dest" class="btn" type="button" data-t="dl.open_folder"></button>
+            <button id="btn-go-offers" class="btn" type="button" hidden></button>
+            <input id="search-dl" class="search" type="search" data-t-hint="search.downloads" data-t-label="search.downloads" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+      <div class="axis"><div id="dl-msg" class="state-msg beside" hidden></div></div>
+
+      <section id="sec-now" class="dl-sec" aria-labelledby="h-now" hidden>
+        <h2 id="h-now" class="sr-only" data-t="dl.now"></h2>
+        <p id="caps" class="caps" aria-hidden="true"><span data-t="left.title"></span><span data-t="left.done_title"></span></p>
+        <ul class="dl-list"></ul>
+      </section>
+
+      <section id="sec-offer" class="dl-sec" aria-labelledby="h-offer" hidden>
+        <div class="axis sec-head"><h2 id="h-offer" tabindex="-1"></h2></div>
+        <div id="offer-sum" class="axis offer-sum" hidden></div>
+        <ul class="dl-list"></ul>
+      </section>
+
+      <section id="sec-ready" class="dl-sec" aria-labelledby="h-ready" hidden>
+        <div class="axis sec-head"><h2 id="h-ready" data-t="dl.ready"></h2><p id="ready-sum" class="lead" hidden></p></div>
+        <ul class="dl-list"></ul>
+      </section>
+
+      <section id="sec-gone" class="dl-sec" aria-labelledby="h-gone" hidden>
+        <div class="axis sec-head"><h2 id="h-gone" data-t="dl.gone"></h2><div><button id="btn-clear-gone" class="btn" type="button" data-t="dl.clear_gone"></button></div></div>
+        <ul class="dl-list"></ul>
+      </section>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view" tabindex="-1" aria-labelledby="set-title" hidden>
+      <div class="axis"><h1 id="set-title" data-t="nav.settings"></h1></div>
+      <div id="settings-body" class="settings"></div>
+    </section>
+  </main>
+</div>
+
+<!-- A movie or a series -->
+<dialog id="detail" class="panel" aria-labelledby="detail-title"><div id="detail-in"></div></dialog>
+
+<!-- Optimize -->
+<dialog id="sheet" class="panel" aria-labelledby="sheet-title"><div id="sheet-in"></div></dialog>
+
+<!-- Choosing a device or a folder -->
+<dialog id="panel" class="panel" aria-labelledby="panel-title">
+  <form method="dialog" class="d-top"><button class="btn" data-t="act.close"></button></form>
+  <div id="panel-in"></div>
+</dialog>
+
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="acts">
+      <button class="btn" value="cancel" autofocus data-t="act.cancel"></button>
+      <button id="confirm-ok" class="btn solid" value="ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- More actions of a download -->
+<div id="menu" class="menu" popover="auto" role="menu"></div>
+
+<!-- Notices -->
+<div id="toasts" class="toasts" popover="manual" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#2C4A4A" d="M0 0h300v450H0z"/>
+<path fill="#DCE5D3" d="M60 340V130a90 90 0 0 1 180 0v210z"/><path fill="#101818" d="M136 340c-6-70-10-110 2-150-14-8-20-30-14-46-10-2-12-22-4-26 2-22 16-34 32-34s28 12 30 34c8 4 6 24-4 26 6 18 0 38-14 46 14 44 8 80 4 150z"/><path fill="none" stroke="#101818" stroke-width="7" stroke-linecap="round" d="M176 206c34 0 48-18 58-46m-4 12 20-24m-18 28 26-14m-28 20 28 0M134 214c-26 10-44 6-60-10m6 6-22-14m22 18-26-2"/><path fill="#1F3535" d="M0 340h300v110H0z"/>
+<text fill="#DCE5D3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">Nosferatu</tspan></text>
+<text fill="#DCE5D3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">1922</text>
+</svg>

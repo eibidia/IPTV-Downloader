@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#C96F3B" d="M0 0h300v450H0z"/>
+<circle cx="226" cy="86" r="42" fill="#F0C987"/><path fill="#1E1713" d="M0 296q80-26 150-10t150-14v54H0z"/><path fill="#1E1713" d="M92 300v-90c0-22 14-30 30-30h16c-4-20-10-48 4-62 10-8 22 0 22 14 0 18 4 30 10 48h34c22 0 24 26 10 30 12 6 10 26-4 28 8 8 4 24-10 24 4 12-4 22-18 22h-40v24z"/><path stroke="#C96F3B" stroke-width="4" stroke-linecap="round" d="M178 210h36M176 238h34M174 262h28"/>
+<text fill="#1E1713" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="363">The</tspan><tspan x="24" y="406">Hitch-Hiker</tspan></text>
+<text fill="#1E1713" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">1953</text>
+</svg>

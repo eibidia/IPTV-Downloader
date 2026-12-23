@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#B5532A" d="M0 0h300v450H0z"/>
+<path fill="#E9C46A" opacity=".5" d="M150 250 20 0h60zM150 250 130 0h40zM150 250 220 0h60z"/><path fill="#1B1B1E" d="M0 450V250h34v-60h26v90h18V130h34v170h20V70l18-30 18 30v230h20V150h34v130h18v-80h26v60h34v190z"/><path fill="#E9C46A" d="M90 150h6v10h-6z"/><path fill="#E9C46A" d="M90 176h6v10h-6z"/><path fill="#E9C46A" d="M102 200h6v10h-6z"/><path fill="#E9C46A" d="M147 96h6v10h-6z"/><path fill="#E9C46A" d="M147 122h6v10h-6z"/><path fill="#E9C46A" d="M147 148h6v10h-6z"/><path fill="#E9C46A" d="M200 170h6v10h-6z"/><path fill="#E9C46A" d="M212 196h6v10h-6z"/><path fill="#E9C46A" d="M200 222h6v10h-6z"/><path fill="#E9C46A" d="M42 206h6v10h-6z"/><path fill="#E9C46A" d="M246 218h6v10h-6z"/><path fill="#E9C46A" d="M16 268h6v10h-6z"/><path fill="#E9C46A" d="M278 276h6v10h-6z"/>
+<text fill="#F4E9D3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">Metropolis</tspan></text>
+<text fill="#F4E9D3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">1927</text>
+</svg>

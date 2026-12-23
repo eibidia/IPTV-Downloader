@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iptv-downloader"
+description = "Download the movies and series of your own IPTV subscription and fit them to your phone or tablet"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "eibidia" }]
+keywords = ["iptv", "xtream-codes", "m3u", "vod", "downloader", "ffmpeg", "hevc"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Web Environment",
+  "Intended Audience :: End Users/Desktop",
+  "Natural Language :: English",
+  "Natural Language :: Spanish",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video :: Conversion",
+]
+dynamic = ["version"]
+
+[project.urls]
+Source = "https://github.com/eibidia/IPTV-Downloader"
+Issues = "https://github.com/eibidia/IPTV-Downloader/issues"
+Changelog = "https://github.com/eibidia/IPTV-Downloader/blob/main/CHANGELOG.md"
+
+[project.scripts]
+iptv-downloader = "iptv_downloader.cli:main"
+
+[tool.setuptools]
+packages = ["iptv_downloader", "iptv_downloader.demo"]
+
+[tool.setuptools.dynamic]
+version = { attr = "iptv_downloader.__version__" }
+
+[tool.setuptools.package-data]
+iptv_downloader = ["devices.json", "web/*", "web/js/*", "web/locales/*"]
+"iptv_downloader.demo" = ["titles.json", "posters/*"]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#A62B2B" d="M0 0h300v450H0z"/>
+<ellipse cx="150" cy="150" rx="88" ry="112" fill="#F6EEE3"/><path fill="#141014" d="M50 116c30-14 66-10 100 4 34-14 70-18 100-4 4 50-20 76-52 74-22-2-36-14-48-30-12 16-26 28-48 30-32 2-56-24-52-74z"/><path fill="#A62B2B" d="M82 146c12-16 34-16 46 2-12 14-34 16-46-2zM218 146c-12-16-34-16-46 2 12 14 34 16 46-2z"/><path fill="#141014" d="M126 222q24-12 48 0-24 20-48 0z"/><path fill="#141014" d="M62 110C70 40 110 26 150 26s80 14 88 84c-30-20-60-30-88-30s-58 10-88 30z"/>
+<text fill="#F6EEE3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="363">Les</tspan><tspan x="24" y="406">Vampires</tspan></text>
+<text fill="#F6EEE3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">1915</text>
+</svg>

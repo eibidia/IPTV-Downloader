@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#6D597A" d="M0 0h300v450H0z"/>
+<circle cx="150" cy="160" r="190" fill="#E56B6F"/><circle cx="150" cy="160" r="160" fill="#F2B880"/><circle cx="150" cy="160" r="130" fill="#6D597A"/><circle cx="150" cy="160" r="100" fill="#E56B6F"/><circle cx="150" cy="160" r="70" fill="#F2B880"/><circle cx="150" cy="142" r="24" fill="#2B1F33"/><path fill="#2B1F33" d="m138 152-14 58h52l-14-58z"/><path fill="#6D597A" d="M0 330h300v120H0z"/>
+<text fill="#FBEFE3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="56" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">Charade</tspan></text>
+<text fill="#FBEFE3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">1963</text>
+</svg>

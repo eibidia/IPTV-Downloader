@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#26466D" d="M0 0h300v450H0z"/>
+<path fill="#5C86AE" d="M0 340V230l70-90 46 60 60-120 124 190v70z"/><path fill="#EAF1F6" d="m176 80 34 52-20-4-12 18-14-14-16 6zM70 140l22 28-14-2-10 12-12-16z"/><path fill="#C0392B" d="M40 66c40-34 88-30 120 2-26-4-40 4-48 16-10-10-22-10-32 0-8-14-22-20-40-18z"/><path fill="#C0392B" d="M150 62c18-2 30 4 44 0-8 14-26 20-44 14z"/>
+<text fill="#EAF1F6" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">Sintel</tspan></text>
+<text fill="#EAF1F6" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">2010</text>
+</svg>

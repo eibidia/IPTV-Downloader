@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#141416" d="M0 0h300v450H0z"/>
+<path fill="#26262B" d="M0 180h300v160H0z"/><path fill="#3A3A40" d="m134 180-134 160h300L166 180z"/><path fill="#F0D9A8" d="m147 190-3 22h12l-3-22zM142 228l-4 32h24l-4-32zM134 280l-8 60h48l-8-60z"/><circle cx="118" cy="172" r="9" fill="#F0D9A8"/><circle cx="182" cy="172" r="9" fill="#F0D9A8"/><path fill="#F0D9A8" opacity=".22" d="M118 172 0 60v150zM182 172 300 60v150z"/>
+<text fill="#F0D9A8" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="392">Detour</tspan></text>
+<text fill="#F0D9A8" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="422" text-anchor="start">1945</text>
+</svg>

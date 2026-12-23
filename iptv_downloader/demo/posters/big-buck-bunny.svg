@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#9CC9D6" d="M0 0h300v450H0z"/>
+<circle cx="238" cy="70" r="30" fill="#F6E27A"/><path fill="#6FA85B" d="M0 280q80-60 170-30t130-10v210H0z"/><g fill="#B9AEA2"><path d="M104 180c-22-60-24-140-2-144s22 80 26 140zM166 176c4-60 12-138 34-134s14 84-8 142z"/><ellipse cx="148" cy="222" rx="70" ry="62"/></g><path fill="#E7B9B0" d="M106 168c-14-46-14-104-4-106s14 58 16 104zM176 166c4-46 8-104 18-102s6 62-6 106z"/><circle cx="124" cy="212" r="7" fill="#23231F"/><circle cx="172" cy="212" r="7" fill="#23231F"/><path fill="#E48F86" d="M138 230h20l-10 12z"/><path fill="#FBFAF4" d="M139 246h8v14h-8zM149 246h8v14h-8z"/><path fill="#6FA85B" d="M60 268h180v40H60z"/>
+<text fill="#23412D" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="363">Big Buck</tspan><tspan x="24" y="406">Bunny</tspan></text>
+<text fill="#23412D" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">2008</text>
+</svg>

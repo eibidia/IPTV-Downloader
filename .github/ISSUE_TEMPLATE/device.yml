@@ -1,0 +1,34 @@
+name: A device is missing or wrong
+description: Add a phone, a tablet or another screen to the list, or correct one
+labels: [device]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Brand and model
+      placeholder: Google Pixel 9
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Resolution in pixels
+      description: On a foldable, the inner screen.
+      placeholder: 2424 × 1080
+    validations:
+      required: true
+  - type: dropdown
+    id: hdr
+    attributes:
+      label: Does it play HDR10?
+      options:
+        - I don't know
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the maker's specifications
+      placeholder: https://

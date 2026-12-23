@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#3C4650" d="M0 0h300v450H0z"/>
+<g transform="translate(18 14) scale(.88)"><path fill="#8D9BA6" d="M60 60h180l24 60-14 150-60 60h-80l-60-60-14-150z"/><path fill="#26303A" d="M76 140h148v52H76z"/><circle cx="116" cy="166" r="16" fill="#F25C3B"/><circle cx="184" cy="166" r="16" fill="#F25C3B"/><path stroke="#26303A" stroke-width="6" d="M110 240h80M118 258h64M126 276h48M150 60V24M150 60h0"/><circle cx="150" cy="20" r="8" fill="#F25C3B"/><path fill="#5FB7D4" d="M112 192h8v54l-4 10-4-10z"/></g>
+<text fill="#E6ECEF" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="363">Tears of</tspan><tspan x="24" y="406">Steel</tspan></text>
+<text fill="#E6ECEF" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">2012</text>
+</svg>

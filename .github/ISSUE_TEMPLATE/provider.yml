@@ -1,0 +1,49 @@
+name: My provider doesn't work
+description: You can't sign in, the catalog is empty or wrong, or nothing downloads
+labels: [provider]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Puedes escribir en español.
+
+        **This page is public.** Don't say who your provider is, and leave out the server, username, password and M3U link.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did your provider give you?
+      options:
+        - A server, a username and a password
+        - An M3U link with a username and a password in it
+        - Another M3U or M3U8 link
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: How far do you get, and what does the app say?
+      description: Copy the message as it is. If something shows up wrong, say what.
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Does it work in another app?
+      description: Which one, and whether you had to change anything there, such as the port or the user agent.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the app and system
+      placeholder: 1.0.0 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: >-
+        The last lines of `log.txt`. It's in `~/Library/Application Support/IPTV Downloader` on macOS,
+        `%LOCALAPPDATA%\IPTV Downloader` on Windows and `~/.local/share/iptv-downloader` on Linux.
+        The app keeps credentials and titles out of it, but have a look before you paste it.
+      render: text

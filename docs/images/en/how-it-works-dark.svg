@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" role="img" aria-label="How it works: provider, computer, folder and phone or tablet">
+<rect x="73" y="28" width="104" height="40" rx="5" fill="#F2F2F2"/>
+<path d="M87 45h46v5H87z" fill="#3A3A3A"/><circle cx="161" cy="48" r="4.5" fill="#0D1117"/>
+<rect x="73" y="76" width="104" height="40" rx="5" fill="#F2F2F2"/>
+<path d="M87 93h46v5H87z" fill="#3A3A3A"/><circle cx="161" cy="96" r="4.5" fill="#0D1117"/>
+<rect x="317" y="22" width="116" height="80" rx="7" fill="#F2F2F2"/><rect x="323" y="28" width="104" height="68" rx="2" fill="#0D1117"/>
+<path d="M303 106h144v5a6 6 0 0 1-6 6H309a6 6 0 0 1-6-6z" fill="#9A9A9A"/>
+<path d="M372 38h6v18.5l7.4-7.4 4.2 4.2L375 67.9 360.4 53.3l4.2-4.2 7.4 7.4z" fill="#F2F2F2"/>
+<path d="M341 77h68v7h-68z" fill="#3A3A3A"/><path d="M341 77h43v7h-43z" fill="#F2F2F2"/>
+<path d="M565 38a6 6 0 0 1 6-6h34l10 12h64a6 6 0 0 1 6 6v60a6 6 0 0 1-6 6H571a6 6 0 0 1-6-6z" fill="#F2F2F2"/>
+<path d="M614 62v34l28-17z" fill="#0D1117"/>
+<rect x="806" y="22" width="112" height="82" rx="8" fill="#F2F2F2"/><rect x="813" y="29" width="98" height="68" rx="2" fill="#3A3A3A"/>
+<rect x="866" y="60" width="86" height="44" rx="10" fill="#0D1117"/><rect x="869" y="63" width="80" height="38" rx="8" fill="#F2F2F2"/><rect x="872" y="66" width="74" height="32" rx="5" fill="#3A3A3A"/>
+<path d="M902 74v16l14-8z" fill="#F2F2F2"/><path d="M832 52v22l19-11z" fill="#F2F2F2"/>
+<path d="M196 69.5h78v5H196z" fill="#3A3A3A"/><path d="M272 61l12 11-12 11z" fill="#F2F2F2"/>
+<path d="M466 69.5h70v5H466z" fill="#3A3A3A"/><path d="M534 61l12 11-12 11z" fill="#F2F2F2"/>
+<path d="M706 69.5h70v5H706z" fill="#3A3A3A"/><path d="M774 61l12 11-12 11z" fill="#F2F2F2"/>
+<text x="125" y="155" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Your provider</text>
+<text text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A"><tspan x="125" y="181">an Xtream Codes account</tspan><tspan x="125" y="202">or an M3U link</tspan></text>
+<text x="375" y="155" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Your computer</text>
+<text text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A"><tspan x="375" y="181">downloads one title at a time</tspan><tspan x="375" y="202">and turns it into MP4</tspan></text>
+<text x="625" y="155" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Your folder</text>
+<text text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A"><tspan x="625" y="181">movies and series,</tspan><tspan x="625" y="202">each with its proper name</tspan></text>
+<text x="875" y="155" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Your phone or tablet</text>
+<text text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A"><tspan x="875" y="181">a smaller copy that fits</tspan><tspan x="875" y="202">its screen, if you want one</tspan></text>
+</svg>

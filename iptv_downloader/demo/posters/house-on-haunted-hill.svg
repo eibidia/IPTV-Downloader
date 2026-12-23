@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+<path fill="#4B3B63" d="M0 0h300v450H0z"/>
+<circle cx="196" cy="120" r="84" fill="#E8C26E"/><path fill="#17121F" d="M0 330c60 0 80-70 120-92h84c30 24 40 90 96 92v4H0z"/><path fill="#17121F" d="M122 240v-70l22-26 22 26V116l16-30 16 30v124z"/><path fill="#E8C26E" d="M138 178h12v16h-12zM176 130h10v16h-10zM176 176h10v16h-10zM146 214h12v26h-12z"/><path fill="none" stroke="#17121F" stroke-width="4" d="M58 96q8-10 16 0 8-10 16 0M96 62q6-8 12 0 6-8 12 0M36 140q6-8 12 0 6-8 12 0"/>
+<text fill="#F3E3C3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="-1" text-anchor="start"><tspan x="24" y="363">House on</tspan><tspan x="24" y="406">Haunted Hill</tspan></text>
+<text fill="#F3E3C3" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="500" x="24" y="432" text-anchor="start">1959</text>
+</svg>

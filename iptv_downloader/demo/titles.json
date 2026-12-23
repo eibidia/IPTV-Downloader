@@ -1,0 +1,31 @@
+{
+  "about": "Films in the public domain in the United States and open movies by the Blender Foundation (CC BY). Only the titles are used: the videos are made by ffmpeg.",
+  "movies": [
+    {"name": "Metropolis", "year": 1927, "category": "Silent films", "poster": "metropolis"},
+    {"name": "Sintel", "year": 2010, "category": "Open movies", "poster": "sintel"},
+    {"name": "A Trip to the Moon", "year": 1902, "category": "Silent films", "poster": "a-trip-to-the-moon"},
+    {"name": "Detour", "year": 1945, "category": "Film noir", "poster": "detour"},
+    {"name": "Nosferatu", "year": 1922, "category": "Silent films", "poster": "nosferatu"},
+    {"name": "Charade", "year": 1963, "category": "Comedy and mystery", "poster": "charade"},
+    {"name": "Big Buck Bunny", "year": 2008, "category": "Open movies", "poster": "big-buck-bunny"},
+    {"name": "The General", "year": 1926, "category": "Silent films", "poster": "the-general"},
+    {"name": "Night of the Living Dead", "year": 1968, "category": "Horror", "poster": "night-of-the-living-dead"},
+    {"name": "Safety Last!", "year": 1923, "category": "Silent films", "poster": "safety-last"},
+    {"name": "The Hitch-Hiker", "year": 1953, "category": "Film noir", "poster": "the-hitch-hiker"},
+    {"name": "Spring", "year": 2019, "category": "Open movies", "poster": "spring"},
+    {"name": "His Girl Friday", "year": 1940, "category": "Comedy and mystery", "poster": "his-girl-friday"},
+    {"name": "The Cabinet of Dr. Caligari", "year": 1920, "category": "Silent films", "poster": "the-cabinet-of-dr-caligari"},
+    {"name": "Tears of Steel", "year": 2012, "category": "Open movies", "poster": "tears-of-steel"},
+    {"name": "House on Haunted Hill", "year": 1959, "category": "Horror", "poster": "house-on-haunted-hill"},
+    {"name": "The Lost World", "year": 1925, "category": "Silent films", "poster": "the-lost-world"},
+    {"name": "Elephants Dream", "year": 2006, "category": "Open movies", "poster": "elephants-dream"}
+  ],
+  "series": [
+    {"name": "Les Vampires", "year": 1915, "category": "Serials", "poster": "les-vampires",
+     "plot": "A reporter follows the trail of a gang of thieves that has Paris in fear, and of Irma Vep, the singer who works for them. A serial by Louis Feuillade in ten chapters.",
+     "episodes": ["The Severed Head", "The Ring That Kills", "The Red Codebook", "The Spectre", "Dead Man's Escape", "Hypnotic Eyes", "Satanas", "The Thunder Master", "The Poisoner", "The Terrible Wedding"]},
+    {"name": "Caminandes", "year": 2013, "category": "Open movies", "poster": "caminandes",
+     "plot": "Koro the llama wants to get to the other side: of a road, of a fence, of the winter. Short films by the Blender Foundation.",
+     "episodes": ["Llama Drama", "Gran Dillama", "Llamigos"]}
+  ]
+}

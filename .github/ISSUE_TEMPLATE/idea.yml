@@ -1,0 +1,15 @@
+name: An idea
+description: Something the app could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do that you can't do now?
+      description: Puedes escribir en español.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How would you like it to work?
