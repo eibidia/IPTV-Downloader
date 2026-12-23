@@ -19,6 +19,10 @@ class Door(ServedCase):
     def status(self, method, path, body=None, **headers):
         return self.page.raw(method, path, body, {k.replace("_", "-"): v for k, v in headers.items()})[0]
 
+    def test_it_starts_without_asking_the_network(self):
+        with mock.patch("socket.getfqdn", side_effect=AssertionError("asked for the name of this computer")):
+            Provider().close()          # it runs on the same server as the app
+
     def test_without_the_cookie(self):
         status, headers, page = self.page.raw("GET", "/", headers=self.ALONE)
         self.assertEqual((status, headers["Content-Type"]), (401, "text/html; charset=utf-8"))

@@ -8,6 +8,7 @@ import json
 import os
 import re
 import socket
+import socketserver
 import threading
 import traceback
 import urllib.parse
@@ -333,9 +334,10 @@ def _number(value) -> int:
     return number
 
 
-class Server(http.server.ThreadingHTTPServer):
+class Server(socketserver.ThreadingTCPServer):
+    """The one in http.server asks the network for the name of this computer before it starts. Nothing here uses it,
+    and on some networks the answer takes half a minute."""
     daemon_threads = True
-    allow_reuse_address = False
     request_queue_size = 128        # a page asks for all its modules at once, and with the usual 5 some are turned away
 
 

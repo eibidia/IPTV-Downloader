@@ -17,6 +17,7 @@ import urllib.parse
 
 from .. import platforms
 from ..common import json_bytes, log, to_int
+from ..server import Server
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 USER = PASSWORD = "demo"
@@ -73,11 +74,6 @@ class Catalogue:
         self.files["series", ident] = video
 
 
-class _Http(http.server.ThreadingHTTPServer):
-    daemon_threads = True
-    request_queue_size = 128                    # a page full of posters asks for all of them at once
-
-
 class Provider:
     """The panel and the video server behind it. The switches below break things the way real ones do."""
 
@@ -103,7 +99,7 @@ class Provider:
         self.tokens = {}
         self.lock = threading.Lock()
         self.closing = threading.Event()
-        self.httpd = _Http(("127.0.0.1", port), type("PanelHandler", (_Panel,), {"panel": self}))
+        self.httpd = Server(("127.0.0.1", port), type("PanelHandler", (_Panel,), {"panel": self}))
         self.url = "http://127.0.0.1:%d" % self.httpd.server_address[1]
         self.catalogue = catalogue or Catalogue()
         threading.Thread(target=self.httpd.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True).start()
