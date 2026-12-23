@@ -236,11 +236,11 @@ class Program(Case):
             process.wait()
             process.stdout.close()
 
-    def start(self, *more, creationflags=0, **env):
+    def start(self, *more, **env):
         """(process, everything it prints, a browser that has opened its address)."""
         process = subprocess.Popen([sys.executable, "-m", "iptv_downloader", "--no-browser"] + list(more), cwd=ROOT,
                                    env=dict(os.environ, PYTHONIOENCODING="utf-8", **env), stdout=subprocess.PIPE,
-                                   stderr=subprocess.STDOUT, creationflags=creationflags)
+                                   stderr=subprocess.STDOUT)
         self.running.append(process)
         lines = []
         threading.Thread(target=lambda: lines.extend(iter(process.stdout.readline, b"")), daemon=True).start()
@@ -327,16 +327,6 @@ class Program(Case):
         self.assertEqual(len(page.get("/api/series")["items"]), 2)
         self.assertEqual(len(os.listdir(self.path("temporary"))), 1)
         self.quit(process, page)
-        self.assertEqual(os.listdir(self.path("temporary")), [])
-
-    @unittest.skipUnless(platforms.WINDOWS, "only Windows ends a program for closing its window")
-    def test_closing_the_window_of_the_demo(self):
-        os.makedirs(self.path("temporary"))
-        where = dict.fromkeys(("TEMP", "TMP"), self.path("temporary"))
-        process, _, page = self.start("--demo", creationflags=subprocess.CREATE_NEW_CONSOLE, **where)
-        self.assertTrue(page.get("/api/session")["demo"])
-        subprocess.run(["taskkill", "/PID", str(process.pid)], check=True, timeout=30)
-        process.wait(10)
         self.assertEqual(os.listdir(self.path("temporary")), [])
 
     @needs_ffmpeg

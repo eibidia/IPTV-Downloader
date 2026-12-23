@@ -45,6 +45,14 @@ class Processes(Case):
         time.sleep(4)
         self.assertFalse(os.path.exists(late))
 
+    @unittest.skipUnless(platforms.WINDOWS, "only Windows ends a program for closing its window")
+    def test_closing_the_window(self):
+        calls = []
+        platforms.when_window_closes(lambda: calls.append("stop"))
+        self.addCleanup(platforms.ctypes.windll.kernel32.SetConsoleCtrlHandler, platforms._window_handler, False)
+        ctrl_c, ctrl_break, window = (bool(platforms._window_handler(event)) for event in range(3))
+        self.assertEqual((ctrl_c, ctrl_break, window, calls), (False, False, True, ["stop"]))
+
     def test_what_a_command_prints(self):
         self.assertEqual(platforms.output([sys.executable, "-c", "print(5)"]).strip(), b"5")
         self.assertEqual(platforms.output([sys.executable, "-c", "print(5); raise SystemExit(1)"]), b"")
